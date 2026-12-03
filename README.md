@@ -72,12 +72,12 @@ irm https://raw.githubusercontent.com/dcc-mcp/mcpcall/main/scripts/install.ps1 |
 Pin a version or install into a CI-local directory:
 
 ```bash
-MCPCALL_VERSION=mcpcall-v0.1.0 MCPCALL_INSTALL_DIR="$RUNNER_TEMP/mcpcall-bin" \
+MCPCALL_VERSION=mcpcall-v0.4.1 MCPCALL_INSTALL_DIR="$RUNNER_TEMP/mcpcall-bin" \
   sh -c "$(curl -fsSL https://raw.githubusercontent.com/dcc-mcp/mcpcall/main/scripts/install.sh)"
 ```
 
 ```powershell
-$env:MCPCALL_VERSION = "mcpcall-v0.1.0"
+$env:MCPCALL_VERSION = "mcpcall-v0.4.1"
 $env:MCPCALL_INSTALL_DIR = Join-Path $env:RUNNER_TEMP "mcpcall-bin"
 irm https://raw.githubusercontent.com/dcc-mcp/mcpcall/main/scripts/install.ps1 | iex
 ```
@@ -252,13 +252,16 @@ outside GitHub Actions:
 - run: mcpcall list --url http://127.0.0.1:8765/mcp --json
 ```
 
-Pin a release tag when a workflow needs reproducibility:
+Pin both the setup action revision and release tag to select fixed versions:
 
 ```yaml
-- uses: dcc-mcp/mcpcall/.github/actions/setup-mcpcall@main
+- uses: dcc-mcp/mcpcall/.github/actions/setup-mcpcall@2003c2e03262823f51f0d3b916c9dc9be542c942
   with:
-    version: mcpcall-v0.1.0
+    version: mcpcall-v0.4.1
 ```
+
+Release assets can be replaced; these installers do not verify checksums. Verify
+the downloaded binary against a trusted digest when integrity is required.
 
 For Windows runners:
 
