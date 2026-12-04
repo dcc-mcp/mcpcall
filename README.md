@@ -52,8 +52,34 @@ it to `mcp` by default; that command name is already used by other MCP tooling.
 
 ## Install
 
-Install `mcpcall` the same way as many other CLI tools: run the installer script
-and let it download the matching GitHub Release asset for your platform.
+For DCC-MCP users, install the official `dccmcp` CLI first. It is the standard
+control plane for discovering hosts, managing skills, and driving DCC MCP
+endpoints. `dcc-mcp-cli` remains the compatibility executable for existing
+automation. The `dccmcp mcp` commands cover generic MCP sessions; install
+`mcpcall` below only when you want its script-friendly batch, config discovery,
+or export commands.
+
+Linux and macOS:
+
+```bash
+curl -fL https://raw.githubusercontent.com/dcc-mcp/dcc-mcp-cli/main/scripts/install-cli.sh -o install-cli.sh
+cat install-cli.sh
+sh ./install-cli.sh
+dccmcp --version
+```
+
+Windows PowerShell:
+
+```powershell
+Invoke-WebRequest https://raw.githubusercontent.com/dcc-mcp/dcc-mcp-cli/main/scripts/install-cli.ps1 -OutFile .\install-cli.ps1
+Get-Content -Raw .\install-cli.ps1
+& .\install-cli.ps1
+dccmcp --version
+```
+
+Install `mcpcall` when you need its focused non-interactive CLI. Run the
+installer script and let it download the matching GitHub Release asset for your
+platform.
 `install.sh` installs to `$HOME/.local/bin` by default, or to
 `MCPCALL_INSTALL_DIR` when you want a project-local or CI-local install.
 
@@ -278,3 +304,8 @@ Install the bundled skill from `skills/mcpcall` or use the release asset
 `mcpcall-skill.zip`. The skill teaches agents to list MCP tools first, inspect
 schemas, read resources/prompts, call DCC MCP endpoints safely, and avoid the
 conflicting `mcp` command name.
+
+`skills/mcpcall` is a documentation-only guidance package with no tool
+manifests or executable scripts, so it intentionally has no `tools.yaml`. The
+gateway skill contract applies to skills that expose callable tools; this one
+only instructs an agent on how to use the standalone `mcpcall` executable.
